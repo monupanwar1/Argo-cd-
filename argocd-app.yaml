@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: react-todo-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/monupanwar1/react-todo-gitops.git
+    targetRevision: main
+    path: k8s/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
